@@ -61,5 +61,59 @@ void
 memdump(char *fmt, char *data)
 {
   // Your code here.
+  while(*fmt != '\0') {
+    char arg = *fmt;
+    fmt = fmt + 1;
 
+    switch (arg) {
+      case 'i':
+      {
+        // print the next 4 bytes of the data as a 32-bit integer, in decimal.
+        int *num = (int *)data;
+        data = data + 4; // 跳过 4 字节
+        printf("%d\n", *num);
+      }
+      break;
+      case 'p':
+      {
+        //print the next 8 bytes of the data as a 64-bit integer, in hex. 
+        long *num = (long *)data;
+        data = data + 8;
+        printf("%lx\n", *num);
+      }
+      break;
+      case 'h':
+      {
+        // print the next 2 bytes of the data as a 16-bit integer, in decimal. 
+        short *num = (short *)data;
+        data = data + 2;
+        printf("%d\n", *num);
+      }
+      break;
+      case 'c':
+      {
+        // print the next 1 byte of the data as an 8-bit ASCII character. 
+        char *c = (char *)data;
+        data = data + 1;
+        printf("%c\n", *c);
+      }
+      break;
+      case 's':
+      {
+        // the next 8 bytes of the data contain a 64-bit pointer to a C string; print the string.
+        char **str = (char **)data;
+        data = data + 8;
+        printf("%s\n", *str);
+      }
+      break;
+      case 'S':
+      {
+        // the rest of the data contains the bytes of a null-terminated C string; print the string. 
+        printf("%s\n", data);
+      }
+      break;
+      default:
+      ;
+    }
+  }
 }
